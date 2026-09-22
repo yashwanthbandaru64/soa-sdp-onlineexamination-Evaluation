@@ -16,6 +16,6 @@ public class ExamServiceApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(ExamServiceApplication.class, args);
-        System.out.println(" Exam Service is running successfully on port 9002!");
+        System.out.println(" Exam Service is running successfully on port 9003!");
     }
 }
