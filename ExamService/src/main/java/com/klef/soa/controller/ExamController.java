@@ -38,35 +38,35 @@ public class ExamController {
     }
 
    
-    @PostMapping("/addexam")
+    @PostMapping("/createexam")
     public ResponseEntity<ExamResponse> createExam(@Valid @RequestBody ExamRequest request) {
         ExamResponse response = examService.createExam(request);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
    
-    @GetMapping("/allexams")
+    @GetMapping("/displayallexams")
     public ResponseEntity<List<ExamResponse>> getAllExams() {
         List<ExamResponse> responses = examService.getAllExams();
         return ResponseEntity.ok(responses);
     }
 
    
-    @GetMapping("/displaybyexamid/{examId}")
+    @GetMapping("/displayexambyexamid/{examId}")
     public ResponseEntity<ExamResponse> getExamById(@PathVariable("examId") Long examId) {
         ExamResponse response = examService.getExamById(examId);
         return ResponseEntity.ok(response);
     }
 
    
-    @GetMapping("/{examId}/validate")
+    @GetMapping("/validateexambyexamid/{examId}")
     public ResponseEntity<Boolean> validateExam(@PathVariable("examId") Long examId) {
         Boolean isValid = examService.validateExam(examId);
         return ResponseEntity.ok(isValid);
     }
 
     
-    @PutMapping("/update/{examId}")
+    @PutMapping("/updateexam/{examId}")
     public ResponseEntity<ExamResponse> updateExam(
             @PathVariable("examId") Long examId,
             @Valid @RequestBody ExamRequest request) {
@@ -82,13 +82,13 @@ public class ExamController {
     }
 
    
-    @GetMapping("/status/{status}")
+    @GetMapping("/displayexamsbystatus/{status}")
     public ResponseEntity<List<ExamResponse>> getExamsByStatus(@PathVariable("status") ExamStatus status) {
         List<ExamResponse> responses = examService.getExamsByStatus(status);
         return ResponseEntity.ok(responses);
     }
 
-    @PostMapping("/{examId}/questions")
+    @PostMapping("/addquestionsforexam/{examId}")
     public ResponseEntity<QuestionResponse> addQuestion(
             @PathVariable("examId") Long examId,
             @Valid @RequestBody QuestionRequest request) {
@@ -97,14 +97,14 @@ public class ExamController {
     }
 
    
-    @GetMapping("/{examId}/questions")
+    @GetMapping("/displayquestionsbyexamid/{examId}")
     public ResponseEntity<List<QuestionResponse>> getQuestionsForExam(@PathVariable("examId") Long examId) {
         List<QuestionResponse> questions = examService.getQuestionsByExamId(examId);
         return ResponseEntity.ok(questions);
     }
 
    
-    @PutMapping("/questions/update/{questionId}")
+    @PutMapping("/updatequestion/{questionId}")
     public ResponseEntity<QuestionResponse> updateQuestion(
             @PathVariable("questionId") Long questionId,
             @Valid @RequestBody QuestionRequest request) {
@@ -112,7 +112,7 @@ public class ExamController {
         return ResponseEntity.ok(response);
     }
 
-    @DeleteMapping("/questions/delete/{questionId}")
+    @DeleteMapping("/deletequestionbyid/{questionId}")
     public ResponseEntity<Void> deleteQuestion(@PathVariable("questionId") Long questionId) {
         examService.deleteQuestion(questionId);
         return ResponseEntity.noContent().build();

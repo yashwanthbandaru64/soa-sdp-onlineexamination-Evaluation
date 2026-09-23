@@ -5,7 +5,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+
 
 import com.klef.soa.dto.ExamRequest;
 import com.klef.soa.dto.ExamResponse;
@@ -23,7 +23,7 @@ import com.klef.soa.repository.QuestionRepository;
  * Service implementation for managing Exam and Question lifecycle.
  */
 @Service
-@Transactional
+
 public class ExamServiceImpl implements ExamService {
 
     private final ExamRepository examRepository;
@@ -49,7 +49,7 @@ public class ExamServiceImpl implements ExamService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+   
     public List<ExamResponse> getAllExams() {
         return examRepository.findAll().stream()
                 .map(this::mapToExamResponse)
@@ -57,7 +57,7 @@ public class ExamServiceImpl implements ExamService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+   
     public ExamResponse getExamById(Long examId) {
         Exam exam = examRepository.findById(examId)
                 .orElseThrow(() -> new ExamNotFoundException("Exam not found with id: " + examId));
@@ -65,7 +65,7 @@ public class ExamServiceImpl implements ExamService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+   
     public Boolean validateExam(Long examId) {
         return examRepository.findById(examId)
                 .map(exam -> exam.getStatus() == ExamStatus.ACTIVE || exam.getStatus() == ExamStatus.DRAFT)
@@ -98,7 +98,7 @@ public class ExamServiceImpl implements ExamService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+  
     public List<ExamResponse> getExamsByStatus(ExamStatus status) {
         return examRepository.findByStatus(status).stream()
                 .map(this::mapToExamResponse)
@@ -125,7 +125,7 @@ public class ExamServiceImpl implements ExamService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+  
     public List<QuestionResponse> getQuestionsByExamId(Long examId) {
         if (!examRepository.existsById(examId)) {
             throw new ExamNotFoundException("Exam not found with id: " + examId);

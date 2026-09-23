@@ -5,12 +5,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
-/**
- * Main Spring Boot Application Entry Point for Exam Service.
- * Annotated with @EnableDiscoveryClient for Eureka registration and @EnableFeignClients for inter-service communication.
- */
+
 @SpringBootApplication
-@EnableDiscoveryClient
 @EnableFeignClients
 public class ExamServiceApplication {
 
