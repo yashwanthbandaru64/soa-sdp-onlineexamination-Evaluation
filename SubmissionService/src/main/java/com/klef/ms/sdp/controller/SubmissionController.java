@@ -1,9 +1,9 @@
 package com.klef.ms.sdp.controller;
 
 
+
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -20,19 +20,14 @@ import com.klef.ms.sdp.dto.SubmissionResponse;
 import com.klef.ms.sdp.service.SubmissionService;
 
 import jakarta.validation.Valid;
-
+import lombok.RequiredArgsConstructor;
 
 @RestController
-//@CrossOrigin("*")
-@RequestMapping("/submissions")
+@RequestMapping("/submission")
+@RequiredArgsConstructor
 public class SubmissionController {
 
     private final SubmissionService submissionService;
-
-    @Autowired
-    public SubmissionController(SubmissionService submissionService) {
-        this.submissionService = submissionService;
-    }
 
    
     @PostMapping("/addsubmission")
@@ -41,47 +36,42 @@ public class SubmissionController {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-  
+    // 2. READ ALL SUBMISSIONS
     @GetMapping("/allsubmissions")
     public ResponseEntity<List<SubmissionResponse>> getAllSubmissions() {
-        List<SubmissionResponse> responses = submissionService.getAllSubmissions();
-        return ResponseEntity.ok(responses);
+        return ResponseEntity.ok(submissionService.getAllSubmissions());
     }
 
-   
-    @GetMapping("/submissionbyid/{submissionId}")
+    // 3. READ SUBMISSION BY ID
+    @GetMapping("/submissionsbyid/{submissionId}")
     public ResponseEntity<SubmissionResponse> getSubmissionById(@PathVariable("submissionId") Long submissionId) {
-        SubmissionResponse response = submissionService.getSubmissionById(submissionId);
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(submissionService.getSubmissionById(submissionId));
     }
 
-  
-    @PutMapping("/update/{submissionId}")
+    // 4. UPDATE SUBMISSION
+    @PutMapping("/updatesubmission/{submissionId}")
     public ResponseEntity<SubmissionResponse> updateSubmission(
             @PathVariable("submissionId") Long submissionId,
             @Valid @RequestBody SubmissionRequest request) {
-        SubmissionResponse response = submissionService.updateSubmission(submissionId, request);
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(submissionService.updateSubmission(submissionId, request));
     }
 
-    
+    // 5. DELETE SUBMISSION
     @DeleteMapping("/deletesubmission/{submissionId}")
     public ResponseEntity<Void> deleteSubmission(@PathVariable("submissionId") Long submissionId) {
         submissionService.deleteSubmission(submissionId);
         return ResponseEntity.noContent().build();
     }
 
-    
-    @GetMapping("/submissionbystudentid/{studentId}")
+    // 6. GET SUBMISSIONS BY STUDENT ID
+    @GetMapping("/submissionsbystudentid/{studentId}")
     public ResponseEntity<List<SubmissionResponse>> getSubmissionsByStudent(@PathVariable("studentId") Long studentId) {
-        List<SubmissionResponse> responses = submissionService.getSubmissionsByStudent(studentId);
-        return ResponseEntity.ok(responses);
+        return ResponseEntity.ok(submissionService.getSubmissionsByStudent(studentId));
     }
 
-  
+    // 7. GET SUBMISSIONS BY EXAM ID
     @GetMapping("/submissionsbyexamid/{examId}")
     public ResponseEntity<List<SubmissionResponse>> getSubmissionsByExam(@PathVariable("examId") Long examId) {
-        List<SubmissionResponse> responses = submissionService.getSubmissionsByExam(examId);
-        return ResponseEntity.ok(responses);
+        return ResponseEntity.ok(submissionService.getSubmissionsByExam(examId));
     }
 }
