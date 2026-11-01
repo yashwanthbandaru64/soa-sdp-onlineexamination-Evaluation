@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.klef.ms.dto.LoginRequest;
+import com.klef.ms.dto.SubmissionResponse;
 import com.klef.ms.dto.UserRequest;
 import com.klef.ms.dto.UserResponse;
 
@@ -25,4 +26,7 @@ public interface UserService
     UserResponse userLogin(LoginRequest request);
 
 	UserDetails loadUserByUsername(String username);
+	
+	List<SubmissionResponse> displayAllSubmissions();
+
 }

@@ -2,6 +2,7 @@ package com.klef.ms.sdp.controller;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,6 +27,16 @@ import lombok.RequiredArgsConstructor;
 public class SubmissionController {
 
     private final SubmissionService submissionService;
+    
+    
+    @Value("${server.port}")
+    private String port;
+
+    @GetMapping("/instance")
+    public String instance()
+    {
+    return "Submission Service instance running on port: " + port;
+    }
 
     // 1. CREATE SUBMISSION (USER or ADMIN)
     @PostMapping("/addsubmission")

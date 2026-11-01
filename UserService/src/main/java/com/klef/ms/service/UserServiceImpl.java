@@ -10,8 +10,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-
+import com.klef.ms.client.SubmissionClient;
 import com.klef.ms.dto.LoginRequest;
+import com.klef.ms.dto.SubmissionResponse;
 import com.klef.ms.dto.UserRequest;
 import com.klef.ms.dto.UserResponse;
 import com.klef.ms.entity.Role;
@@ -30,6 +31,7 @@ public class UserServiceImpl implements UserService
 	@Autowired
 	private UserRepository repository;
 	
+	private final SubmissionClient submissionclient;
 
     private final PasswordEncoder passwordEncoder;
 
@@ -169,5 +171,10 @@ public class UserServiceImpl implements UserService
 	            .password(user.getPassword())
 	            .authorities(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
 	            .build();
+	}
+
+	@Override
+	public List<SubmissionResponse> displayAllSubmissions() {
+		return submissionclient.getAllSubmissions();
 	}
 }
