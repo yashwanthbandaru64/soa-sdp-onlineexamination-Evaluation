@@ -7,6 +7,8 @@ import org.springframework.stereotype.Repository;
 
 import com.klef.ms.entity.User;
 import java.util.List;
+import com.klef.ms.entity.Role;
+
 
 
 @Repository
@@ -17,5 +19,7 @@ public interface UserRepository extends JpaRepository<User, Long>
 	Optional<User> findByEmailAndPassword(String email ,String password);
 	
 	Optional<User> findByEmail(String email);
+	
+	List<User> findByRole(Role role);
 
 }

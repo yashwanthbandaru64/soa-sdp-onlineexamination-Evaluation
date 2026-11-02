@@ -10,8 +10,12 @@ import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.klef.ms.sdp.client.ExamClient;
+import com.klef.ms.sdp.client.UserClient;
+import com.klef.ms.sdp.dto.ExamResponse;
 import com.klef.ms.sdp.dto.SubmissionRequest;
 import com.klef.ms.sdp.dto.SubmissionResponse;
+import com.klef.ms.sdp.dto.UserResponse;
 import com.klef.ms.sdp.entity.Submission;
 import com.klef.ms.sdp.entity.SubmissionStatus;
 import com.klef.ms.sdp.exception.DuplicateSubmissionException;
@@ -26,6 +30,8 @@ import lombok.RequiredArgsConstructor;
 public class SubmissionServiceImpl implements SubmissionService {
 
     private final SubmissionRepository repository;
+    private final UserClient userClient;
+    private final ExamClient examclient;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
@@ -33,10 +39,12 @@ public class SubmissionServiceImpl implements SubmissionService {
         if (repository.existsByExamIdAndStudentId(request.getExamId(), request.getStudentId())) {
             throw new DuplicateSubmissionException(request.getExamId(), request.getStudentId());
         }
+        UserResponse user= userClient.getUserById(request.getStudentId());
+         ExamResponse exam= examclient.getExamById(request.getExamId());
 
         Submission submission = Submission.builder()
-                .examId(request.getExamId())
-                .studentId(request.getStudentId())
+                .examId(exam.getExamId())
+                .studentId(user.getId())
                 .answers(serializeAnswers(request.getAnswers()))
                 .submittedAt(LocalDateTime.now())
                 .status(SubmissionStatus.SUBMITTED)
@@ -133,4 +141,5 @@ public class SubmissionServiceImpl implements SubmissionService {
             return Arrays.asList(answersJson);
         }
     }
+
 }

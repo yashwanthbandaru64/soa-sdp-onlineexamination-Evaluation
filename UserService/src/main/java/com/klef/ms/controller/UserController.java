@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.klef.ms.dto.LoginRequest;
+import com.klef.ms.dto.SubmissionResponse;
 import com.klef.ms.dto.UserRequest;
 import com.klef.ms.dto.UserResponse;
 import com.klef.ms.service.UserService;
@@ -40,7 +41,11 @@ public class UserController
 	   return "User Service Project";
    }   
    
-   
+   @GetMapping("/test")
+   public String test()
+   {
+	   return "Test API Call";
+   }
    
        @PostMapping("/add")
        public ResponseEntity<UserResponse> saveUser(@Valid @RequestBody UserRequest request) 
@@ -88,6 +93,11 @@ public class UserController
     	   return ResponseEntity.ok(response); // 200
        }
        
+       @GetMapping("/displaysubmissions")
+       public ResponseEntity<List<SubmissionResponse>> displayallsubmissions()
+       {
+    	   return ResponseEntity.ok(service.displayAllSubmissions());
+       }
        
       
 } 
