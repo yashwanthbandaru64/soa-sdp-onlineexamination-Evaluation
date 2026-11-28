@@ -2,6 +2,7 @@ package com.klef.soa.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 
 /**
@@ -25,6 +26,7 @@ public class QuestionRequest {
     private String optionD;
 
     @NotBlank(message = "Correct option is required")
+    @Pattern(regexp = "^[A-Da-d]$", message = "Correct option must be A, B, C, or D")
     private String correctOption; // "A", "B", "C", or "D"
 
     @NotNull(message = "Marks for question is required")

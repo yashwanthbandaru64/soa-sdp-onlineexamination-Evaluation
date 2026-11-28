@@ -19,6 +19,8 @@ public interface ExamService {
 
     ExamResponse getExamById(Long examId);
 
+    ExamResponse getExamWithAnswersById(Long examId);
+
     Boolean validateExam(Long examId);
 
     ExamResponse updateExam(Long examId, ExamRequest request);

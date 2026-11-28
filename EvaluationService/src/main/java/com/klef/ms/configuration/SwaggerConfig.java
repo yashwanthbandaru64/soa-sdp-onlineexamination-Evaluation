@@ -1,29 +1,43 @@
 package com.klef.ms.configuration;
 
-
+import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 
-/**
- * Swagger / OpenAPI 3.0 configuration for Exam Service.
- */
 @Configuration
-public class SwaggerConfig {
-
+public class SwaggerConfig 
+{
     @Bean
-    public OpenAPI examServiceOpenAPI() {
+    public OpenAPI customOpenAPI() 
+    {
+        SecurityScheme securityScheme = new SecurityScheme()
+                .type(SecurityScheme.Type.HTTP)
+                .scheme("bearer")
+                .bearerFormat("JWT")
+                .in(SecurityScheme.In.HEADER)
+                .name("Authorization");
+
+        SecurityRequirement securityRequirement = new SecurityRequirement()
+                .addList("bearerAuth");
+  
+    	
         return new OpenAPI()
+                .components(new Components().addSecuritySchemes("bearerAuth", securityScheme))
+                .security(List.of(securityRequirement))
                 .info(new Info()
-                        .title("evaluation Service API Specification")
-                        .description("RESTful Microservice for managing exams and question banks in EduAssess Global.")
-                        .version("1.0.0")
+                        .title("Evaluation Service API")
+                        .version("1.0")
+                        .description("REST API Documentation")
                         .contact(new Contact()
-                                .name("EduAssess Team")
-                                .email("support@eduassess.global")));
+                                .name("KLUniversity")
+                                .email("demo@example.com")));
     }
 }

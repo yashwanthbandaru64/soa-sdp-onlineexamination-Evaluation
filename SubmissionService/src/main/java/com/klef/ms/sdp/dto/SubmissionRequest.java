@@ -3,8 +3,8 @@ package com.klef.ms.sdp.dto;
 
 
 import java.util.List;
+import java.util.Map;
 
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,8 +23,9 @@ public class SubmissionRequest {
     @NotNull(message = "Student ID must not be null")
     private Long studentId;
 
-    @NotEmpty(message = "Answers list must not be empty")
     private List<String> answers;
+
+    private Map<Long, String> questionAnswers;
 
 }
 

@@ -5,7 +5,6 @@ import com.klef.soa.entity.ExamStatus;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 
 /**
  * DTO for creating or updating an Exam.
@@ -21,8 +20,7 @@ public class ExamRequest {
     @Min(value = 1, message = "Duration must be at least 1 minute")
     private Integer duration;
 
-    @NotNull(message = "Total marks is required")
-    @Positive(message = "Total marks must be positive")
+    // Auto-calculated from question marks; kept optional for backwards compatibility.
     private Double totalMarks;
 
     private ExamStatus status = ExamStatus.DRAFT;

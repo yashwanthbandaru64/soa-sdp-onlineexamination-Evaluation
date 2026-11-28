@@ -1,6 +1,7 @@
 package com.klef.ms.dto;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import com.klef.ms.entity.SubmissionStatus;
 
 import lombok.AllArgsConstructor;
@@ -18,6 +19,7 @@ public class SubmissionResponse {
     private Long examId;
     private Long studentId;
     private List<String> answers;
+    private Map<Long, String> questionAnswers;
     private LocalDateTime submittedAt;
     private SubmissionStatus status;
 }

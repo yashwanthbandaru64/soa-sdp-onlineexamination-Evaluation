@@ -7,9 +7,17 @@ import com.klef.ms.dto.EvaluationResponse;
 
 public interface EvaluationService {
 
+    EvaluationResponse evaluateSubmission(Long submissionId);
+
     EvaluationResponse addEvaluation(EvaluationRequest request);
 
     EvaluationResponse getEvaluationById(Long evaluationId);
+
+    EvaluationResponse getEvaluationBySubmissionId(Long submissionId);
+
+    List<EvaluationResponse> getEvaluationsByStudentId(Long studentId);
+
+    List<EvaluationResponse> getEvaluationsByExamId(Long examId);
 
     List<EvaluationResponse> getAllEvaluations();
 

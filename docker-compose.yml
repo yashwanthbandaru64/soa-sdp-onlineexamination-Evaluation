@@ -1,0 +1,138 @@
+name: online-examination-evaluation
+
+services:
+  postgresdb:
+    image: postgres:16-alpine
+    container_name: postgresdb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: projectdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d projectdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - microservices-network
+
+  eureka-server:
+    image: yashwanthbandaru64/exam-eureka-server:latest
+    build:
+      context: ./EurekaServer
+      dockerfile: Dockerfile
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  api-gateway:
+    image: yashwanthbandaru64/exam-api-gateway:latest
+    build:
+      context: ./APIGateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      EUREKA_INSTANCE_STATUSPAGEURL: http://localhost:8000/actuator/info
+    depends_on:
+      - eureka-server
+      - user-service
+      - exam-service
+      - submission-service
+      - evaluation-service
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  user-service:
+    image: yashwanthbandaru64/exam-user-service:latest
+    build:
+      context: ./UserService
+      dockerfile: Dockerfile
+    container_name: user-service
+    ports:
+      - "9002:9002"
+    environment:
+      EUREKA_INSTANCE_STATUSPAGEURL: http://localhost:9002/actuator/info
+    depends_on:
+      eureka-server:
+        condition: service_started
+      postgresdb:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  exam-service:
+    image: yashwanthbandaru64/exam-service:latest
+    build:
+      context: ./ExamService
+      dockerfile: Dockerfile
+    container_name: exam-service
+    ports:
+      - "9003:9003"
+    environment:
+      EUREKA_INSTANCE_STATUSPAGEURL: http://localhost:9003/actuator/info
+    depends_on:
+      eureka-server:
+        condition: service_started
+      postgresdb:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  submission-service:
+    image: yashwanthbandaru64/exam-submission-service:latest
+    build:
+      context: ./SubmissionService
+      dockerfile: Dockerfile
+    container_name: submission-service
+    ports:
+      - "9001:9001"
+    environment:
+      EUREKA_INSTANCE_STATUSPAGEURL: http://localhost:9001/actuator/info
+    depends_on:
+      eureka-server:
+        condition: service_started
+      postgresdb:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+  evaluation-service:
+    image: yashwanthbandaru64/exam-evaluation-service:latest
+    build:
+      context: ./EvaluationService
+      dockerfile: Dockerfile
+    container_name: evaluation-service
+    ports:
+      - "2001:2001"
+    environment:
+      EUREKA_INSTANCE_STATUSPAGEURL: http://localhost:2001/actuator/info
+    depends_on:
+      eureka-server:
+        condition: service_started
+      postgresdb:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+volumes:
+  postgres_data:
+
+networks:
+  microservices-network:
+    driver: bridge

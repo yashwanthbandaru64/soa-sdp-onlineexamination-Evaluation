@@ -1,0 +1,67 @@
+# ==============================================================================
+# Universal .gitignore (Java/Maven + Spring Boot + React/Vite + IDEs + OS)
+# ==============================================================================
+
+# Maven & Java Build Outputs
+target/
+**/target/
+*.class
+*.war
+*.ear
+*.nar
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+replay_pid*
+
+# Node / React / Vite
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-ssr/
+.vite/
+**/.vite/
+*.local
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDEs & Editors (Eclipse / STS / IntelliJ / VS Code)
+.settings/
+**/.settings/
+.classpath
+**/.classpath
+.project
+**/.project
+.factorypath
+**/.factorypath
+.sts4-cache/
+.metadata/
+**/.metadata/
+RemoteSystemsTempFiles/
+.recommenders/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs & Temp Files
+*.log
+logs/
+tmp/
+temp/
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

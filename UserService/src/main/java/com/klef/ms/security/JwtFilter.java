@@ -33,12 +33,18 @@ public class JwtFilter extends OncePerRequestFilter
             FilterChain chain)
             throws ServletException, IOException {
 
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            chain.doFilter(request, response);
+            return;
+        }
+
         String path = request.getServletPath();
 
         boolean isPublicEndpoint = path.equals("/user/")
         		|| path.equals("/user/test")
                 || path.equals("/user/login")
                 || path.equals("/user/add")
+                || path.startsWith("/actuator")
                 || path.startsWith("/swagger-ui")
                 || path.startsWith("/v3/api-docs");
 

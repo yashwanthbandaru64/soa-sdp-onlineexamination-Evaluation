@@ -14,4 +14,6 @@ import com.klef.soa.entity.Question;
 public interface QuestionRepository extends JpaRepository<Question, Long> {
 
     List<Question> findByExamExamId(Long examId);
+
+    List<Question> findByExamExamIdOrderByQuestionIdAsc(Long examId);
 }

@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,6 +28,7 @@ import jakarta.validation.Valid;
  * REST Controller exposing management APIs for Exams and Question Banks.
  */
 @RestController
+@CrossOrigin("*")
 @RequestMapping("/exams")
 public class ExamController {
 
@@ -55,6 +57,12 @@ public class ExamController {
     @GetMapping("/displayexambyexamid/{examId}")
     public ResponseEntity<ExamResponse> getExamById(@PathVariable("examId") Long examId) {
         ExamResponse response = examService.getExamById(examId);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/internal/displayexambyexamid/{examId}")
+    public ResponseEntity<ExamResponse> getExamWithAnswersById(@PathVariable("examId") Long examId) {
+        ExamResponse response = examService.getExamWithAnswersById(examId);
         return ResponseEntity.ok(response);
     }
 

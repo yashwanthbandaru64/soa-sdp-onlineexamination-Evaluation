@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import com.klef.ms.sdp.configuration.FeignConfig;
 import com.klef.ms.sdp.dto.UserResponse;
 
-@FeignClient(name = "UserService",
+@FeignClient(name = "user-service",
 configuration = FeignConfig.class)
 public interface UserClient {
 	@GetMapping("/user/display/{id}")   //feign request

@@ -2,7 +2,7 @@ package com.klef.ms.sdp.entity;
 
 
 import java.time.LocalDateTime;
-import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.annotations.CreationTimestamp;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -31,8 +31,11 @@ public class Submission {
     @Column(name = "answers", columnDefinition = "TEXT", nullable = false)
     private String answers;
 
-    @UpdateTimestamp
-    @Column(name = "submitted_at")
+    @Column(name = "question_answers", columnDefinition = "TEXT")
+    private String questionAnswers;
+
+    @CreationTimestamp
+    @Column(name = "submitted_at", updatable = false)
     private LocalDateTime submittedAt;
 
     @Enumerated(EnumType.STRING)

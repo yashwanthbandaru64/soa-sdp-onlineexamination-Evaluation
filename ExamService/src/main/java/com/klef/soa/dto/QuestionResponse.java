@@ -1,5 +1,7 @@
 package com.klef.soa.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 /**
  * DTO for returning Question details.
  */
@@ -12,6 +14,7 @@ public class QuestionResponse {
     private String optionB;
     private String optionC;
     private String optionD;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private String correctOption;
     private Double marks;
 
